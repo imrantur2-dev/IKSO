@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* Те же шрифты лежат рядом с сайтом: запас на случай, если Google Fonts не ответит. */
+@font-face { font-family: 'El Messiri Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/el-messiri/files/el-messiri-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'El Messiri Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/el-messiri/files/el-messiri-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Golos Text Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Golos Text Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* Знак тенге есть не во всех шрифтах, берём его из Inter. */
+@font-face { font-family: 'Tenge'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+20B8; }
+
+@theme {
+  --font-display: 'Tenge', 'El Messiri', 'El Messiri Local', serif;
+  --font-sans: 'Tenge', 'Golos Text', 'Golos Text Local', sans-serif;
+  --color-ink: #1a2857;
+  --color-muted: #5c6483;
+  --color-card: #f6f6f8;
+  --color-line: #dfe3ed;
+  --color-gold: #e6c574;
+  --color-mist: #f8efd9;
+  --radius-sheet: 14px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.005em; }
+  button, label, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  input[type='search']::-webkit-search-cancel-button { display: none; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility shell { margin-inline: auto; width: 100%; max-width: 1360px; padding-inline: 16px; @media (width >= 1024px) { padding-inline: 32px; } }
+@utility skeleton { background: linear-gradient(100deg, #f6f6f8 40%, #ececf0 50%, #f6f6f8 60%) 0 0 / 220% 100%; animation: shimmer 1.2s linear infinite; }
+@utility pill { display: inline-flex; flex-shrink: 0; align-items: center; min-height: 44px; padding-inline: 16px; border-radius: 6px; background: var(--color-card); font-size: 15px; font-weight: 500; white-space: nowrap; transition: background-color 0.18s, color 0.18s; &[aria-pressed='true'] { background: var(--color-ink); color: var(--color-gold); } }
+@utility btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding-inline: 20px; clip-path: var(--notch); background: var(--color-ink); color: #fff; font-weight: 600; font-size: 16px; text-align: center; }
+@utility field { width: 100%; height: 52px; padding-inline: 16px; border-radius: 6px; background: var(--color-card); font-size: 16px; outline-offset: 0; }
+
+/* Ступенчатый угол, как в решётке на знаке магазина. */
+:root { --notch: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px)); }
+@utility notch { clip-path: var(--notch); &:focus-visible { outline-offset: -4px; } }
+@utility notch-lg { clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }
+@utility notch-xl { clip-path: polygon(0 10px, 10px 10px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 10px), 0 calc(100% - 10px)); }
+/* Золотая рамка корейской ширмы внутри слайда. */
+@utility frame { position: absolute; inset: 9px; pointer-events: none; border: 24px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90' fill='none' stroke='%23e6c574'%3E%3Cpath d='M1 24V11H11V1H24M66 1H79V11H89V24M89 66V79H79V89H66M24 89H11V79H1V66M24 1H66M89 24V66M66 89H24M1 66V24'/%3E%3Cpath d='M4 4H8V8H4ZM82 4H86V8H82ZM82 82H86V86H82ZM4 82H8V86H4Z'/%3E%3C/svg%3E") 24; opacity: 0.85; }
+@utility frame-ink { border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90' fill='none' stroke='%231a2857'%3E%3Cpath d='M1 24V11H11V1H24M66 1H79V11H89V24M89 66V79H79V89H66M24 89H11V79H1V66M24 1H66M89 24V66M66 89H24M1 66V24'/%3E%3Cpath d='M4 4H8V8H4ZM82 4H86V8H82ZM82 82H86V86H82ZM4 82H8V86H4Z'/%3E%3C/svg%3E") 24; opacity: 0.45; }
+/* Оконная решётка мунсаль на тёмном фоне. */
+@utility lattice { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' fill='none' stroke='%23e6c574' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M0 20H60V80M20 0V60H80M40 40H100M40 40V100M60 0V20M0 60H20M80 60V100M60 80H100M80 0V40H100M0 80H40V100M0 40H40V0M20 60V100M60 100V80M80 20H100M0 0'/%3E%3C/svg%3E"); }
+/* Квадратный узел решётки перед заголовком. */
+@utility knot { &::before { content: ''; display: inline-block; width: 0.72em; height: 0.72em; margin-right: 0.42em; vertical-align: -0.02em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none' stroke='%23e6c574'%3E%3Cpath stroke='%23c69a4d' stroke-width='2' d='M1 1H17V17H1ZM5 5H13V13H5ZM9 1V5M9 13V17M1 9H5M13 9H17'/%3E%3C/svg%3E") center / contain no-repeat; } }
+
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+/* Двойной ползунок цены */
+.range { position: absolute; inset-inline: 0; top: 0; height: 44px; width: 100%; appearance: none; background: none; pointer-events: none; }
+.range:focus-visible { outline: none; }
+.range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.range::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 7px solid var(--color-ink); cursor: grab; }
+.range::-moz-range-thumb { pointer-events: auto; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 7px solid var(--color-ink); cursor: grab; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
