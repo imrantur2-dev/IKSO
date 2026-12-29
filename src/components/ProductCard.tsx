@@ -10,8 +10,8 @@ export function Badges({ p, badge }: { p: Product; badge?: Badge }) {
   const label = badge ?? p.badge
   return (
     <span className="pointer-events-none absolute top-2 left-2 z-10 flex flex-col items-start gap-1 font-display text-[12px] font-bold">
-      {off > 0 && <span className="num rounded-[3px] bg-gold px-2 py-1 leading-none">-{off}%</span>}
       {label && <span className="rounded-[3px] bg-ink px-2 py-1 leading-none text-gold">{label}</span>}
+      {off > 0 && <span className="num rounded-[3px] bg-gold px-2 py-1 leading-none">-{off}%</span>}
       {p.threeForTwo && <span className="rounded-[3px] bg-gold px-2 py-1 leading-none">3 = 2</span>}
     </span>
   )

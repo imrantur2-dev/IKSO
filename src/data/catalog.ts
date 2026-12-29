@@ -36,7 +36,7 @@ export const promos: Promo[] = [
   { id: 'promo-4', title: '3 по цене 2 на маски', text: 'Скидка посчитается в корзине сама', cta: 'Собрать три маски', show: '3 по цене 2', color: 'Селадон', photo: 'слайд-маски' },
 ]
 export const promoColors: Record<string, { bg: string; dark?: boolean }> = {
-  Синий: { bg: '#24387c', dark: true },
+  Синий: { bg: '#172655', dark: true },
   Золотой: { bg: '#e3c278' },
   Красный: { bg: '#a3202b', dark: true },
   Селадон: { bg: '#b5cfc4' },

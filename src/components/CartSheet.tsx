@@ -4,7 +4,6 @@ import { store } from '@/config/store'
 import { money, optionLabel, orderId, orderUrl, plural, saveOrder } from '@/lib/order'
 import { cover } from '@/lib/photos'
 import { useCart } from '@/store/cart'
-import { Magnetic } from './Magnetic'
 import { Photo } from './Photo'
 import { PriceRow } from './ProductCard'
 import { Sheet } from './Sheet'
@@ -90,11 +89,11 @@ export function CartSheet({ open, onOpenChange }: { open: boolean; onOpenChange:
                 <span className="font-display text-[26px] leading-tight font-bold">{money(cart.total)}</span>
               </p>
             </div>
-            <Magnetic>
+            <div>
               <a className="btn" href={url} onClick={check} ref={linkRef} rel="noreferrer" target="_blank">
                 Отправить заказ в WhatsApp
               </a>
-            </Magnetic>
+            </div>
           </>
         )
       }

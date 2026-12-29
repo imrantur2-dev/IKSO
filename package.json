@@ -11,9 +11,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/el-messiri": "^6.0.0",
-    "@fontsource-variable/golos-text": "^6.0.0",
     "@fontsource-variable/inter": "latest",
+    "@fontsource-variable/onest": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",

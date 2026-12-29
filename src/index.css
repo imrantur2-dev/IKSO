@@ -1,17 +1,15 @@
 @import 'tailwindcss';
 
 /* Те же шрифты лежат рядом с сайтом: запас на случай, если Google Fonts не ответит. */
-@font-face { font-family: 'El Messiri Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/el-messiri/files/el-messiri-latin-wght-normal.woff2') format('woff2'); }
-@font-face { font-family: 'El Messiri Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/el-messiri/files/el-messiri-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: 'Golos Text Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Golos Text Local'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest Local'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Onest Local'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 /* Знак тенге есть не во всех шрифтах, берём его из Inter. */
 @font-face { font-family: 'Tenge'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+20B8; }
 
 @theme {
-  --font-display: 'Tenge', 'El Messiri', 'El Messiri Local', serif;
-  --font-sans: 'Tenge', 'Golos Text', 'Golos Text Local', sans-serif;
-  --color-ink: #1a2857;
+  --font-display: 'Tenge', 'Onest', 'Onest Local', sans-serif;
+  --font-sans: 'Tenge', 'Onest', 'Onest Local', sans-serif;
+  --color-ink: #0d1636;
   --color-muted: #5c6483;
   --color-card: #f6f6f8;
   --color-line: #dfe3ed;
@@ -23,7 +21,7 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.005em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
   button, label, summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
   input[type='search']::-webkit-search-cancel-button { display: none; }
@@ -44,7 +42,7 @@
 @utility notch-xl { clip-path: polygon(0 10px, 10px 10px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 10px), 0 calc(100% - 10px)); }
 /* Золотая рамка корейской ширмы внутри слайда. */
 @utility frame { position: absolute; inset: 9px; pointer-events: none; border: 24px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90' fill='none' stroke='%23e6c574'%3E%3Cpath d='M1 24V11H11V1H24M66 1H79V11H89V24M89 66V79H79V89H66M24 89H11V79H1V66M24 1H66M89 24V66M66 89H24M1 66V24'/%3E%3Cpath d='M4 4H8V8H4ZM82 4H86V8H82ZM82 82H86V86H82ZM4 82H8V86H4Z'/%3E%3C/svg%3E") 24; opacity: 0.85; }
-@utility frame-ink { border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90' fill='none' stroke='%231a2857'%3E%3Cpath d='M1 24V11H11V1H24M66 1H79V11H89V24M89 66V79H79V89H66M24 89H11V79H1V66M24 1H66M89 24V66M66 89H24M1 66V24'/%3E%3Cpath d='M4 4H8V8H4ZM82 4H86V8H82ZM82 82H86V86H82ZM4 82H8V86H4Z'/%3E%3C/svg%3E") 24; opacity: 0.45; }
+@utility frame-ink { border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90' fill='none' stroke='%230d1636'%3E%3Cpath d='M1 24V11H11V1H24M66 1H79V11H89V24M89 66V79H79V89H66M24 89H11V79H1V66M24 1H66M89 24V66M66 89H24M1 66V24'/%3E%3Cpath d='M4 4H8V8H4ZM82 4H86V8H82ZM82 82H86V86H82ZM4 82H8V86H4Z'/%3E%3C/svg%3E") 24; opacity: 0.45; }
 /* Оконная решётка мунсаль на тёмном фоне. */
 @utility lattice { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' fill='none' stroke='%23e6c574' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M0 20H60V80M20 0V60H80M40 40H100M40 40V100M60 0V20M0 60H20M80 60V100M60 80H100M80 0V40H100M0 80H40V100M0 40H40V0M20 60V100M60 100V80M80 20H100M0 0'/%3E%3C/svg%3E"); }
 /* Квадратный узел решётки перед заголовком. */
